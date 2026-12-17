@@ -1,6 +1,6 @@
 // Service worker: caches the app so it opens fast and works offline after the first visit.
 // Change VERSION whenever you update the app so phones download the new files.
-const VERSION = 'rsar-v6';
+const VERSION = 'rsar-v8';
 const CORE = [
   './', './index.html', './css/style.css', './manifest.json',
   './js/app.js', './js/content.js', './js/db.js', './js/firebase-config.js', './js/icons.js',
