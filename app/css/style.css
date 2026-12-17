@@ -366,3 +366,47 @@ h1[tabindex="-1"]:focus { outline: none; }
 .nb-full { width: 100%; border-radius: var(--r-card); box-shadow: 0 0 0 1px var(--line); margin-bottom: 14px; }
 .danger-link { margin-top: 10px; background: transparent; color: var(--bad); box-shadow: none; border: 0; }
 @media (prefers-reduced-motion: reduce) { .reveal-sketch, .reveal-3d { animation: none; } }
+
+/* ------------------------------------------------------------ iPad / tablet (768px and wider)
+   The phone column becomes a full-screen layout: the bottom bar turns into a
+   side rail, content gets a wider readable column, lists use two columns. */
+@media (min-width: 768px) {
+  :root { --rail: 104px; }
+  .app { max-width: none; box-shadow: none; }
+  .screen { padding: calc(32px + var(--safe-t)) 40px 48px; }
+  .screen.has-nav { padding-left: calc(var(--rail) + 40px); padding-bottom: 48px; }
+  .screen.has-nav > * { max-width: 880px; margin-left: auto; margin-right: auto; }
+  .screen:not(.has-nav):not(.arview) > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .topic > *, .topic .tab-body { max-width: 880px; margin-left: auto; margin-right: auto; }
+
+  /* side rail navigation */
+  .bottom-nav { top: 0; bottom: 0; left: 0; transform: none; width: var(--rail); max-width: none; height: 100%;
+    grid-template-columns: 1fr; grid-auto-rows: 84px; align-content: center; gap: 8px;
+    padding: calc(16px + var(--safe-t)) 10px calc(16px + var(--safe-b)); border-top: 0; border-right: 1px solid var(--line); }
+  .screen:not(.has-nav) ~ .bottom-nav { display: none; }
+
+  /* bigger type and two-column lists */
+  .display { font-size: 40px; }
+  .page-head h1, .topic-hero > h1 { font-size: 34px; }
+  .topic-list { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .home-head { margin-bottom: 32px; }
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+  .nb-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .ar-actions { grid-template-columns: repeat(3, 1fr); }
+  .ar-actions .ar-btn:first-child { grid-column: auto; }
+
+  /* 3D viewer and notebook use the extra room */
+  .viewer { height: 520px; }
+  .pad { height: min(62vh, 620px); }
+  .reveal-3d { height: 480px; }
+
+  /* AR screens fill the iPad screen; sheets stay a comfortable width */
+  .arview { left: 0; transform: none; max-width: none; }
+  .ar-sheet, .place-start { left: 50%; right: auto; width: min(560px, calc(100% - 40px)); transform: translateX(-50%); }
+  #toast { bottom: 32px; }
+}
+
+/* landscape iPad: lesson text and the 3D viewer side by side is too tight, so just widen the column */
+@media (min-width: 1100px) {
+  .screen.has-nav > *, .topic > *, .topic .tab-body { max-width: 980px; }
+}
